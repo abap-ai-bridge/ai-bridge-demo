@@ -1,0 +1,36 @@
+managed implementation in class zcl_aib_bp_demopurchorder unique;
+strict ( 2 );
+
+define behavior for ZR_AIB_DemoPurchOrderTP alias PurchaseOrder
+persistent table zaib_demo_po
+lock master
+// The number exists only after the save, as in many business objects of SAP
+late numbering
+authorization master ( global, instance )
+etag master LastChangedAt
+{
+  // AUTHORITY-CHECK is not allowed while saving, so the plant is checked when it is entered
+  create ( precheck );
+  update ( features : instance );
+
+  field ( readonly ) PurchaseOrder, Status, LastChangedBy, LastChangedAt;
+  field ( mandatory : create, readonly : update ) Supplier, Plant, Material;
+
+  action ( features : instance ) release result [1] $self;
+
+  determination setDefaults on modify { create; }
+  validation validateOrder on save { create; update; }
+
+  mapping for zaib_demo_po
+    {
+      PurchaseOrder = purchase_order;
+      Supplier      = supplier;
+      Plant         = plant;
+      Material      = material;
+      Quantity      = quantity;
+      DeliveryDate  = delivery_date;
+      Status        = status;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+    }
+}

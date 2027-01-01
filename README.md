@@ -6,11 +6,13 @@ Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/
 | --- | --- |
 | `ZAIB_DEMO_ORDERS` | order demo: tool `demo_order_search` on its own table with access control |
 | `ZAIB_DEMO_SCENARIOS` | three [scenarios](docs/scenarios.md) with example questions and expected answers |
+| `ZAIB_DEMO_PURCHASING` | [purchase orders](docs/purchase-orders.md): tools that create, change and release, on a RAP business object |
 | `ZAIB_DEMO_AGENT` | processes in which ABAP asks a language model about these demos |
 
 | Needs | For |
 | --- | --- |
 | [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) | everything |
+| [ai-bridge-fiori](https://github.com/abap-ai-bridge/ai-bridge-fiori) | `ZAIB_DEMO_PURCHASING`, it contains the superclass for tools on RAP objects |
 | [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp) | calls from an AI client such as Claude Code |
 | [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | only the processes. Without it everything can still be installed, `ZAIB_DEMO_AGENT` is just of no use. To run them, [ai-bridge-onprem](https://github.com/abap-ai-bridge/ai-bridge-onprem) is needed too |
 
@@ -34,6 +36,10 @@ The [tutorials of ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp
 
 Start `ZCL_AIB_SCENARIO_SETUP` with F9. Roles, questions and answers are in [docs/scenarios.md](docs/scenarios.md).
 
+## Purchase orders
+
+Start `ZCL_AIB_PURCHASE_SETUP` with F9. This demo changes data. Roles, questions and the code to copy are in [docs/purchase-orders.md](docs/purchase-orders.md).
+
 ## Ask from ABAP
 
 Needs ai-bridge-agent with a connection and the model alias `STANDARD`, see [its setup](https://github.com/abap-ai-bridge/ai-bridge-agent#setup). Every run costs money at the model provider.
@@ -49,7 +55,7 @@ Needs ai-bridge-agent with a connection and the model alias `STANDARD`, see [its
 
 Until January 2027 the demos were part of ai-bridge-base and ai-bridge-agent. In a system that has them from there, move them **before** the next pull of these two repositories. Otherwise abapGit offers to delete them, with their tables and the data in them.
 
-1. Create the package `ZAIB_DEMO` with the three subpackages from the table above.
+1. Create the package `ZAIB_DEMO` with the subpackages `ZAIB_DEMO_ORDERS`, `ZAIB_DEMO_SCENARIOS` and `ZAIB_DEMO_AGENT`.
 2. Change the package of all objects, their names stay the same:
 
    | From | To |
@@ -69,11 +75,11 @@ Needs Node.js 24, no SAP system:
 
 ```
 npm ci
-npm run lint   # ABAP Cloud, against ai-bridge-base
+npm run lint   # ABAP Cloud, against ai-bridge-base and the tools for RAP of ai-bridge-fiori
 npm run unit   # ABAP Unit tests of the tools with their own code, transpiled to JavaScript
 ```
 
-GitHub Actions runs both on every push. `ZCL_AIB_DEMO_ACCESS_TEST` and `ZCL_AIB_SCENARIO_TEST` need the system, they simulate role authorizations.
+GitHub Actions runs both on every push. `ZCL_AIB_DEMO_ACCESS_TEST`, `ZCL_AIB_SCENARIO_TEST` and `ZCL_AIB_PURCHASE_TEST` need the system. The first two simulate role authorizations, the last one saves through RAP into test doubles.
 
 ## License
 

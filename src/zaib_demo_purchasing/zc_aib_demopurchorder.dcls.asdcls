@@ -1,0 +1,7 @@
+@EndUserText.label: 'AI Bridge Demo: Purchase Orders'
+@MappingRole: true
+define role ZC_AIB_DEMOPURCHORDER {
+  grant select on ZC_AIB_DemoPurchOrder
+    where ( Plant ) = aspect pfcg_auth( ZAIB_DBO, ZAIB_DWERK,
+                                       ZAIB_DOBJ = 'ZR_AIB_DEMOPURCHORDERTP', ACTVT = '03' );
+}
