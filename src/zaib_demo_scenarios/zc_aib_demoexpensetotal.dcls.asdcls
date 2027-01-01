@@ -1,0 +1,6 @@
+@EndUserText.label: 'AI Bridge Demo: Expense Totals'
+@MappingRole: true
+define role ZC_AIB_DEMOEXPENSETOTAL {
+  grant select on ZC_AIB_DemoExpenseTotal
+    where ( CostCenter ) = aspect pfcg_auth( ZAIB_DCOST, ZAIB_DKOST, ACTVT = '03' );
+}

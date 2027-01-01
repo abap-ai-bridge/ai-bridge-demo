@@ -1,5 +1,80 @@
-# ABAP AI Bridge: Demo
+# ABAP AI Bridge: Demos
 
-Demo scenarios for the [ABAP AI Bridge](https://github.com/abap-ai-bridge/ai-bridge-base). The content follows.
+Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/ai-bridge-base): for presentations, for training, and to try out an installation. **Do not install this in a production system.** The product works without it.
 
-**Not meant for production systems.**
+| Package | Content |
+| --- | --- |
+| `ZAIB_DEMO_ORDERS` | order demo: tool `demo_order_search` on its own table with access control |
+| `ZAIB_DEMO_SCENARIOS` | three [scenarios](docs/scenarios.md) with example questions and expected answers |
+| `ZAIB_DEMO_AGENT` | processes in which ABAP asks a language model about these demos |
+
+| Needs | For |
+| --- | --- |
+| [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) | everything |
+| [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp) | calls from an AI client such as Claude Code |
+| [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | only the processes. Without it everything can still be installed, `ZAIB_DEMO_AGENT` is just of no use |
+
+## Installation
+
+Use the [abapgit-installation-kit](https://github.com/brandeis-consulting/abapgit-installation-kit) with `https://github.com/abap-ai-bridge/ai-bridge-demo` as entry repository and the same root package as for the product, for example `ZAIB`. It has not run with this repository yet.
+
+If the demos came with an older version of ai-bridge-base or ai-bridge-agent, see [Move from the product](#move-from-the-product) first.
+
+## Order demo
+
+Start `ZCL_AIB_DEMO_SETUP` with F9 in ADT. It writes four demo orders and the access point `DEMO` with the tool `demo_order_search`. A user needs `ZAIB_TOOL` (activity 03, toolset `DEMO`, tool `DEMO_ORDER_SEARCH`) and `ZAIB_DEMO` (activity 03, sales organization).
+
+| Question | Sales organizations 1000 and 2000 | Only 2000 |
+| --- | --- | --- |
+| Which orders does customer 17 have? | 101 (1,250.50 EUR, completed), 102 (99.00 EUR, open) and 201 (120,000 JPY, partially processed) | only 201 |
+
+The [tutorials of ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp/blob/main/docs/first-tool.md) build on these orders.
+
+## Scenarios
+
+Start `ZCL_AIB_SCENARIO_SETUP` with F9. Roles, questions and answers are in [docs/scenarios.md](docs/scenarios.md).
+
+## Ask from ABAP
+
+Needs ai-bridge-agent with a connection and the model alias `STANDARD`, see [its setup](https://github.com/abap-ai-bridge/ai-bridge-agent#setup). Every run costs money at the model provider.
+
+1. Start the setup classes of the demos above, then `ZCL_AIB_AGENT_SCENARIOS` with F9. It writes the processes `DEMO_AGENT`, `DEMO_SUPPLY_AGENT`, `DEMO_EXPENSE_AGENT` and `DEMO_INVOICE_AGENT`.
+2. Start report `ZAIB_AGENT_RUN` with one of them and a question. The user needs `ZAIB_PROC` with activity 16 for the process, and the authorizations of the demo.
+
+## Sales order example
+
+`examples/sales-order` contains a tool on `I_SalesOrder`. It is a template for S/4HANA: an ABAP trial has no `I_SalesOrder`, so it cannot be activated there, and it has not run in an S/4HANA system yet. It is not installed. Create view, DCL and class in ADT, then start `ZCL_AIB_SD_SETUP` with F9.
+
+## Move from the product
+
+Until January 2027 the demos were part of ai-bridge-base and ai-bridge-agent. In a system that has them from there, move them **before** the next pull of these two repositories. Otherwise abapGit offers to delete them, with their tables and the data in them.
+
+1. Create the package `ZAIB_DEMO` with the three subpackages from the table above.
+2. Change the package of all objects, their names stay the same:
+
+   | From | To |
+   | --- | --- |
+   | `ZAIB_BASE_DEMO` | `ZAIB_DEMO_ORDERS` |
+   | `ZAIB_BASE_SCENARIO` | `ZAIB_DEMO_SCENARIOS` |
+   | `ZCL_AIB_AGENT_SCENARIOS` in `ZAIB_AGENT_ONPREM` | `ZAIB_DEMO_AGENT` |
+
+3. Connect `ZAIB_DEMO` with this repository in abapGit and pull.
+4. Pull ai-bridge-base and ai-bridge-agent, and delete the two empty packages.
+
+If nobody needs the demos any more, skip all this and let abapGit delete them. First withdraw their access points in the maintenance app.
+
+## Development
+
+Needs Node.js 24, no SAP system:
+
+```
+npm ci
+npm run lint   # ABAP Cloud, against ai-bridge-base
+npm run unit   # ABAP Unit tests of the tools with their own code, transpiled to JavaScript
+```
+
+GitHub Actions runs both on every push. `ZCL_AIB_DEMO_ACCESS_TEST` and `ZCL_AIB_SCENARIO_TEST` need the system, they simulate role authorizations.
+
+## License
+
+Apache License 2.0
