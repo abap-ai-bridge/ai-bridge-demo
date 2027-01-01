@@ -59,7 +59,8 @@ CLASS lhc_purchaseorder IMPLEMENTATION.
 
   METHOD get_instance_authorizations.
     READ ENTITIES OF zr_aib_demopurchordertp IN LOCAL MODE
-      ENTITY purchaseorder FIELDS ( plant ) WITH CORRESPONDING #( keys ) RESULT DATA(orders).
+      ENTITY purchaseorder FIELDS ( plant ) WITH CORRESPONDING #( keys ) RESULT DATA(orders)
+      FAILED failed.
     LOOP AT orders INTO DATA(order).
       APPEND VALUE #(
         %tky            = order-%tky
@@ -71,7 +72,8 @@ CLASS lhc_purchaseorder IMPLEMENTATION.
 
   METHOD get_instance_features.
     READ ENTITIES OF zr_aib_demopurchordertp IN LOCAL MODE
-      ENTITY purchaseorder FIELDS ( status ) WITH CORRESPONDING #( keys ) RESULT DATA(orders).
+      ENTITY purchaseorder FIELDS ( status ) WITH CORRESPONDING #( keys ) RESULT DATA(orders)
+      FAILED failed.
     LOOP AT orders INTO DATA(order).
       " A released order is final
       DATA(is_open) = COND #( WHEN order-status = order_status-released
@@ -96,12 +98,16 @@ CLASS lhc_purchaseorder IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD release.
+    " FAILED gets the keys that do not exist. Without it the caller would believe that they were released.
+    READ ENTITIES OF zr_aib_demopurchordertp IN LOCAL MODE
+      ENTITY purchaseorder ALL FIELDS WITH CORRESPONDING #( keys ) RESULT DATA(orders)
+      FAILED failed.
     MODIFY ENTITIES OF zr_aib_demopurchordertp IN LOCAL MODE
       ENTITY purchaseorder UPDATE FIELDS ( status )
-      WITH VALUE #( FOR key IN keys ( %tky = key-%tky status = order_status-released ) ).
+      WITH VALUE #( FOR found IN orders ( %tky = found-%tky status = order_status-released ) ).
     READ ENTITIES OF zr_aib_demopurchordertp IN LOCAL MODE
-      ENTITY purchaseorder ALL FIELDS WITH CORRESPONDING #( keys ) RESULT DATA(orders).
-    result = VALUE #( FOR order IN orders ( %tky = order-%tky %param = order ) ).
+      ENTITY purchaseorder ALL FIELDS WITH CORRESPONDING #( orders ) RESULT DATA(released_orders).
+    result = VALUE #( FOR order IN released_orders ( %tky = order-%tky %param = order ) ).
   ENDMETHOD.
 
   METHOD set_defaults.

@@ -2,7 +2,7 @@
 
 One access point with everything for a small task: search purchase orders, create one, change it and release it. Searching is a view tool without code. The other three work on a RAP business object, and the object decides what is allowed. All data is invented.
 
-**Status:** written and checked without a system. It has not run on ABAP Platform 2023 yet.
+**Status:** creating, changing and releasing have run on ABAP Platform 2023, through the service class and without a real HTTP call. Not tried yet: the two roles below and the questions with a model.
 
 | Tool | Does | Activity in `ZAIB_TOOL` | Made with |
 | --- | --- | --- | --- |

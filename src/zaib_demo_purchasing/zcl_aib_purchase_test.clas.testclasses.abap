@@ -175,5 +175,7 @@ CLASS ltcl_purchase IMPLEMENTATION.
     DATA(outcome) = call( tool = `demo_po_release` args_json = `{"purchaseOrder":"4699999999"}` ).
     cl_abap_unit_assert=>assert_equals( act = outcome-status exp = zif_aib_invoker=>status-error ).
     cl_abap_unit_assert=>assert_equals( act = outcome-message exp = `The object was not found.` ).
+    outcome = call( tool = `demo_po_change` args_json = `{"purchaseOrder":"4699999999","quantity":1}` ).
+    cl_abap_unit_assert=>assert_equals( act = outcome-status exp = zif_aib_invoker=>status-error ).
   ENDMETHOD.
 ENDCLASS.
