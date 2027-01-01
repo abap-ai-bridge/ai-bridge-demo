@@ -1,6 +1,6 @@
 # ABAP AI Bridge: Demos
 
-Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/ai-bridge-base): for presentations, for training, and to try out an installation. **Do not install this in a production system.** The product works without it.
+Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/ai-bridge): for presentations, for training, and to try out an installation. **Do not install this in a production system.** The product works without it.
 
 | Package | Content |
 | --- | --- |
