@@ -7,6 +7,11 @@
       "name": "Tool Base",
       "url": "https://github.com/abap-ai-bridge/ai-bridge-base",
       "optional": false
+    },
+    {
+      "name": "Fiori",
+      "url": "https://github.com/abap-ai-bridge/ai-bridge-fiori",
+      "optional": false
     }
   ],
   "repositories": [
@@ -16,7 +21,8 @@
       "package": "ZAIB_DEMO",
       "optional": false,
       "dependsOn": [
-        "Tool Base"
+        "Tool Base",
+        "Fiori"
       ],
       "description": "ABAP AI Bridge: demos with sample data, not for production"
     }

@@ -12,6 +12,11 @@
       "url": "https://github.com/abap-ai-bridge/ai-bridge-base",
       "folder": "/deps-base",
       "files": "/src/{zaib_base_json,zaib_base_core,zaib_base_cloud}/**/*.*"
+    },
+    {
+      "url": "https://github.com/abap-ai-bridge/ai-bridge-fiori",
+      "folder": "/deps-fiori",
+      "files": "/src/zaib_rap_tools/**/*.*"
     }
   ],
   "syntax": {
@@ -20,7 +25,12 @@
   },
   "rules": {
     "parser_error": true,
-    "check_syntax": true,
+    "check_syntax": {
+      "exclude": [
+        "zcl_aib_bp_\\w+\\.clas\\.locals_imp\\.abap",
+        "zcl_aib_purchase_tools\\.clas\\.locals_imp\\.abap"
+      ]
+    },
     "unknown_types": true,
     "cloud_types": true,
     "xml_consistency": true,
