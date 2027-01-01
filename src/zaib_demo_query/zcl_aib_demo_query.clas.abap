@@ -19,11 +19,11 @@ CLASS zcl_aib_demo_query IMPLEMENTATION.
               currencies = CORRESPONDING #( filter-range ).
             WHEN OTHERS.
               " Ignoring a filter would return wrong data
-              RAISE EXCEPTION TYPE cx_rap_query_prov_not_impl.
+              RAISE EXCEPTION TYPE lcx_query.
           ENDCASE.
         ENDLOOP.
       CATCH cx_rap_query_filter_no_range INTO DATA(error).
-        RAISE EXCEPTION TYPE cx_rap_query_prov_not_impl EXPORTING previous = error.
+        RAISE EXCEPTION TYPE lcx_query EXPORTING previous = error.
     ENDTRY.
 
     SELECT FROM zc_aib_demoorder
