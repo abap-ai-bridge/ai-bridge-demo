@@ -18,7 +18,7 @@ mkdirSync(build);
 cpSync(join(root, "src"), join(build, "src"), {
   recursive: true,
   // Only the tools with their own code and their tables. Everything else needs CDS views or authorization objects.
-  filter: (path) => !/zaib_demo_(agent|orders|purchasing)$|\.(suso|auth)\.xml$|\.(ddls|dcls)\.|zcl_aib_scenario_(setup|test)\./.test(path),
+  filter: (path) => !/zaib_demo_(agent|orders|purchasing|query)$|\.(suso|auth)\.xml$|\.(ddls|dcls)\.|zcl_aib_scenario_(setup|test)\./.test(path),
 });
 cpSync(join(root, "test/offstack/setup.mjs"), join(build, "setup.mjs"));
 writeFileSync(join(build, "abap_transpile.json"), JSON.stringify({
