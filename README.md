@@ -16,7 +16,7 @@ Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/
 
 ## Installation
 
-Start with [ai-bridge-demo-install](https://github.com/abap-ai-bridge/ai-bridge-demo-install). It brings everything the demos need with it, and also works if the bridge is already installed.
+Start with [ai-bridge-demo-install](https://github.com/abap-ai-bridge/ai-bridge-demo-install). It installs only the demos. The bridge must be there already, see [ai-bridge-s4-install](https://github.com/abap-ai-bridge/ai-bridge-s4-install).
 
 If the demos came with an older version of ai-bridge-base or ai-bridge-agent, see [Move from the product](#move-from-the-product) first.
 
