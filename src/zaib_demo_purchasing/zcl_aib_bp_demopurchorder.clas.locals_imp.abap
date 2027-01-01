@@ -1,4 +1,4 @@
-"! ZAIB_DPLNT for a plant
+"! ZAIB_DBO for this business object and a plant
 CLASS lcl_plant DEFINITION FINAL.
   PUBLIC SECTION.
     CONSTANTS:
@@ -6,7 +6,9 @@ CLASS lcl_plant DEFINITION FINAL.
         create  TYPE c LENGTH 2 VALUE '01',
         change  TYPE c LENGTH 2 VALUE '02',
         release TYPE c LENGTH 2 VALUE '43',
-      END OF activity.
+      END OF activity,
+      "! Value of ZAIB_DOBJ, the access controls of the views have the same one
+      business_object TYPE c LENGTH 30 VALUE 'ZR_AIB_DEMOPURCHORDERTP'.
     "! Without a plant: is there any the user may do this for? The result has the form RAP needs
     CLASS-METHODS authorization
       IMPORTING activity      TYPE c
@@ -16,11 +18,13 @@ ENDCLASS.
 CLASS lcl_plant IMPLEMENTATION.
   METHOD authorization.
     IF plant IS INITIAL.
-      AUTHORITY-CHECK OBJECT 'ZAIB_DPLNT'
+      AUTHORITY-CHECK OBJECT 'ZAIB_DBO'
+        ID 'ZAIB_DOBJ'  FIELD business_object
         ID 'ZAIB_DWERK' DUMMY
         ID 'ACTVT'      FIELD activity.
     ELSE.
-      AUTHORITY-CHECK OBJECT 'ZAIB_DPLNT'
+      AUTHORITY-CHECK OBJECT 'ZAIB_DBO'
+        ID 'ZAIB_DOBJ'  FIELD business_object
         ID 'ZAIB_DWERK' FIELD plant
         ID 'ACTVT'      FIELD activity.
     ENDIF.

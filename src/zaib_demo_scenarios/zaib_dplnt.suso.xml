@@ -11,7 +11,7 @@
    <TOBJT>
     <LANGU>E</LANGU>
     <OBJECT>ZAIB_DPLNT</OBJECT>
-    <TTEXT>AI Bridge Demo: Data of a Plant</TTEXT>
+    <TTEXT>AI Bridge Demo: Display Data of a Plant</TTEXT>
    </TOBJT>
    <TOBJVORFLG>
     <OBJCT>ZAIB_DPLNT</OBJCT>
@@ -22,19 +22,7 @@
    <TACTZ>
     <TACTZ>
      <BROBJ>ZAIB_DPLNT</BROBJ>
-     <ACTVT>01</ACTVT>
-    </TACTZ>
-    <TACTZ>
-     <BROBJ>ZAIB_DPLNT</BROBJ>
-     <ACTVT>02</ACTVT>
-    </TACTZ>
-    <TACTZ>
-     <BROBJ>ZAIB_DPLNT</BROBJ>
      <ACTVT>03</ACTVT>
-    </TACTZ>
-    <TACTZ>
-     <BROBJ>ZAIB_DPLNT</BROBJ>
-     <ACTVT>43</ACTVT>
     </TACTZ>
    </TACTZ>
    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>

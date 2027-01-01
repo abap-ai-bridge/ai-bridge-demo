@@ -20,12 +20,12 @@ The three classes are in `ZCL_AIB_PURCHASE_TOOLS`. The business object is `ZR_AI
 3. Create the roles below. All users also need `S_START` for the MCP server, see [step 3 of the tutorial](https://github.com/abap-ai-bridge/ai-bridge-mcp/blob/main/docs/first-tool.md#3-role-for-the-test-user).
 4. Connect the AI client with `.../zaib_mcp/demo_purchase`.
 
-| Role | `ZAIB_TOOL`, toolset `DEMO_PURCHASE` | `ZAIB_DPLNT` for plant 1000 |
+| Role | `ZAIB_TOOL`, toolset `DEMO_PURCHASE` | `ZAIB_DBO`, object `ZR_AIB_DEMOPURCHORDERTP`, plant 1000 |
 | --- | --- | --- |
 | Purchaser | activity 03 for all four tools. 01 for `DEMO_PO_CREATE`, 23 for `DEMO_PO_CHANGE` | 01, 02, 03 |
 | Approver | 03 for `DEMO_PO_SEARCH` and `DEMO_PO_RELEASE`, 16 for `DEMO_PO_RELEASE` | 03, 43 |
 
-`ZAIB_TOOL` decides which tools somebody sees. `ZAIB_DPLNT` belongs to the business object, which checks it for every caller: 01 create, 02 change, 43 release.
+`ZAIB_TOOL` decides which tools somebody sees. `ZAIB_DBO` belongs to the business object, which checks it for every caller: 01 create, 02 change, 03 display, 43 release. It is an authorization object only for the business objects of the demos. Its field `ZAIB_DOBJ` names the object, so a role for one demo never opens another one, and nothing is shared with real business data.
 
 ## Questions
 
