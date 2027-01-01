@@ -33,6 +33,13 @@ CLASS zcl_aib_demo_query IMPLEMENTATION.
       ORDER BY soldtoparty, currency
       INTO CORRESPONDING FIELDS OF TABLE @totals.
 
+    " An app may ask for an order. SAP refuses the request if the class does not read it.
+    DATA(order) = VALUE abap_sortorder_tab( FOR element IN io_request->get_sort_elements( )
+                                            ( name = to_upper( element-element_name ) descending = element-descending ) ).
+    IF order IS NOT INITIAL.
+      SORT totals BY (order).
+    ENDIF.
+
     IF io_request->is_total_numb_of_rec_requested( ) = abap_true.
       io_response->set_total_number_of_records( lines( totals ) ).
     ENDIF.
