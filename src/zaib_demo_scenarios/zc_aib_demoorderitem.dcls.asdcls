@@ -1,0 +1,6 @@
+@EndUserText.label: 'AI Bridge Demo: Order Items to Deliver'
+@MappingRole: true
+define role ZC_AIB_DEMOORDERITEM {
+  grant select on ZC_AIB_DemoOrderItem
+    where ( Plant ) = aspect pfcg_auth( ZAIB_DPLNT, ZAIB_DWERK, ACTVT = '03' );
+}

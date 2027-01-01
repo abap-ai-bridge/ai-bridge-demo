@@ -1,0 +1,6 @@
+@EndUserText.label: 'AI Bridge Demo: Free Stock'
+@MappingRole: true
+define role ZC_AIB_DEMOSTOCK {
+  grant select on ZC_AIB_DemoStock
+    where ( Plant ) = aspect pfcg_auth( ZAIB_DPLNT, ZAIB_DWERK, ACTVT = '03' );
+}
