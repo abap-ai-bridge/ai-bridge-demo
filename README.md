@@ -7,12 +7,13 @@ Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/
 | `ZAIB_DEMO_ORDERS` | order demo: tool `demo_order_search` on its own table with access control |
 | `ZAIB_DEMO_SCENARIOS` | three [scenarios](docs/scenarios.md) with example questions and expected answers |
 | `ZAIB_DEMO_PURCHASING` | [purchase orders](docs/purchase-orders.md): tools that create, change and release, on a RAP business object |
+| `ZAIB_DEMO_QUERY` | [order totals](docs/custom-entity.md): a tool on a custom entity |
 | `ZAIB_DEMO_AGENT` | processes in which ABAP asks a language model about these demos |
 
 | Needs | For |
 | --- | --- |
 | [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) | everything |
-| [ai-bridge-fiori](https://github.com/abap-ai-bridge/ai-bridge-fiori) | `ZAIB_DEMO_PURCHASING`, it contains the superclass for tools on RAP objects |
+| [ai-bridge-fiori](https://github.com/abap-ai-bridge/ai-bridge-fiori) | `ZAIB_DEMO_PURCHASING`, it contains the superclass for tools on RAP objects, and the tool on the custom entity |
 | [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp) | calls from an AI client such as Claude Code |
 | [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | only the processes. Without it everything can still be installed, `ZAIB_DEMO_AGENT` is just of no use. To run them, [ai-bridge-onprem](https://github.com/abap-ai-bridge/ai-bridge-onprem) is needed too |
 
@@ -39,6 +40,10 @@ Start `ZCL_AIB_SCENARIO_SETUP` with F9. Roles, questions and answers are in [doc
 ## Purchase orders
 
 Start `ZCL_AIB_PURCHASE_SETUP` with F9. This demo changes data. Roles, questions and the code to copy are in [docs/purchase-orders.md](docs/purchase-orders.md).
+
+## Order totals
+
+A custom entity and its query class, to try out how a tool is made from them: [docs/custom-entity.md](docs/custom-entity.md).
 
 ## Ask from ABAP
 

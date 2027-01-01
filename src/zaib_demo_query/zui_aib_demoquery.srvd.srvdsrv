@@ -1,0 +1,4 @@
+@EndUserText.label: 'AI Bridge Demo: Service with a Custom Entity'
+define service ZUI_AIB_DemoQuery {
+  expose ZI_AIB_DemoCustomerTotal as CustomerTotal;
+}

@@ -28,7 +28,8 @@
     "check_syntax": {
       "exclude": [
         "zcl_aib_bp_\\w+\\.clas\\.locals_imp\\.abap",
-        "zcl_aib_purchase_tools\\.clas\\.locals_imp\\.abap"
+        "zcl_aib_purchase_tools\\.clas\\.locals_imp\\.abap",
+        "zcl_aib_demo_query\\.clas\\.abap"
       ]
     },
     "unknown_types": true,
