@@ -12,11 +12,11 @@ Demos with invented data for [ABAP AI Bridge](https://github.com/abap-ai-bridge/
 | --- | --- |
 | [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) | everything |
 | [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp) | calls from an AI client such as Claude Code |
-| [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | only the processes. Without it everything can still be installed, `ZAIB_DEMO_AGENT` is just of no use |
+| [ai-bridge-agent](https://github.com/abap-ai-bridge/ai-bridge-agent) | only the processes. Without it everything can still be installed, `ZAIB_DEMO_AGENT` is just of no use. To run them, [ai-bridge-onprem](https://github.com/abap-ai-bridge/ai-bridge-onprem) is needed too |
 
 ## Installation
 
-Use the [abapgit-installation-kit](https://github.com/brandeis-consulting/abapgit-installation-kit) with `https://github.com/abap-ai-bridge/ai-bridge-demo` as entry repository and the same root package as for the product, for example `ZAIB`. It has not run with this repository yet.
+Start with [ai-bridge-demo-install](https://github.com/abap-ai-bridge/ai-bridge-demo-install). It installs only the demos. The bridge must be there already, see [ai-bridge-s4-install](https://github.com/abap-ai-bridge/ai-bridge-s4-install).
 
 If the demos came with an older version of ai-bridge-base or ai-bridge-agent, see [Move from the product](#move-from-the-product) first.
 
